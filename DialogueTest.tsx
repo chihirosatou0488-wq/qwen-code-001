@@ -78,19 +78,19 @@ export const DialogueTest: React.FC = () => {
 
   const contentTimeSec = timeSec - INTRO_JINGLE_SECONDS;
   const currentLine = findCurrentLine(contentTimeSec);
-  const tsumugiSpeaking = currentLine?.speaker === '譏･譌･驛ｨ縺､繧縺・';
-  const aoyamaSpeaking = currentLine?.speaker === '髱貞ｱｱ鮴肴弌';
+  const tsumugiSpeaking = currentLine?.speaker === '春日部つむぎ';
+  const aoyamaSpeaking = currentLine?.speaker === '青山龍星';
   const mouthPattern = currentLine?.mouthPattern ?? DEFAULT_MOUTH_PATTERN;
   const tsumugiEye = blinkAt(frame, 0)
     ? 'closed'
-    : currentLine?.speaker === '譏･譌･驛ｨ縺､繧縺・'
-      ? currentLine.eye ?? DEFAULT_EYE_BY_SPEAKER['譏･譌･驛ｨ縺､繧縺・']
-      : DEFAULT_EYE_BY_SPEAKER['譏･譌･驛ｨ縺､繧縺・'];
+    : currentLine?.speaker === '春日部つむぎ'
+      ? currentLine.eye ?? DEFAULT_EYE_BY_SPEAKER['春日部つむぎ']
+      : DEFAULT_EYE_BY_SPEAKER['春日部つむぎ'];
   const aoyamaEye = blinkAt(frame, 25)
     ? 'closed'
-    : currentLine?.speaker === '髱貞ｱｱ鮴肴弌'
-      ? currentLine.eye ?? DEFAULT_EYE_BY_SPEAKER['髱貞ｱｱ鮴肴弌']
-      : DEFAULT_EYE_BY_SPEAKER['髱貞ｱｱ鮴肴弌'];
+    : currentLine?.speaker === '青山龍星'
+      ? currentLine.eye ?? DEFAULT_EYE_BY_SPEAKER['青山龍星']
+      : DEFAULT_EYE_BY_SPEAKER['青山龍星'];
 
   return (
     <div
@@ -115,9 +115,9 @@ export const DialogueTest: React.FC = () => {
       />
       <Audio src={staticFile('audio/dialogue/full.wav')} />
       <CharacterRenderer
-        character="譏･譌･驛ｨ縺､繧縺・"
+        character="春日部つむぎ"
         eye={tsumugiEye}
-        brow={currentLine?.speaker === '譏･譌･驛ｨ縺､繧縺・' ? currentLine.brow ?? DEFAULT_BROW : DEFAULT_BROW}
+        brow={currentLine?.speaker === '春日部つむぎ' ? currentLine.brow ?? DEFAULT_BROW : DEFAULT_BROW}
         mouth={talkingMouth(frame, tsumugiSpeaking, mouthPattern)}
         scale={0.2}
         speaking={tsumugiSpeaking}
@@ -126,9 +126,9 @@ export const DialogueTest: React.FC = () => {
         style={{position: 'absolute', left: -890, bottom: 80}}
       />
       <CharacterRenderer
-        character="髱貞ｱｱ鮴肴弌"
+        character="青山龍星"
         eye={aoyamaEye}
-        brow={currentLine?.speaker === '髱貞ｱｱ鮴肴弌' ? currentLine.brow ?? DEFAULT_BROW : DEFAULT_BROW}
+        brow={currentLine?.speaker === '青山龍星' ? currentLine.brow ?? DEFAULT_BROW : DEFAULT_BROW}
         mouth={talkingMouth(frame, aoyamaSpeaking, mouthPattern)}
         scale={0.42}
         speaking={aoyamaSpeaking}
