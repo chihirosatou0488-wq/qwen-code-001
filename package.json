@@ -1,0 +1,21 @@
+{
+  "name": "yukkuri-remotion-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "remotion studio src/index.jsx",
+    "still": "remotion still src/index.jsx KasukabeTsumugiTest out/kasukabe-tsumugi-test.png",
+    "render": "remotion render src/index.jsx KasukabeTsumugiTest out/kasukabe-tsumugi-test.mp4",
+    "dialogue:generate": "node scripts/generate-dialogue-script.mjs",
+    "dialogue:apply": "node scripts/apply-dialogue-generated.mjs",
+    "render:dialogue": "node scripts/generate-dialogue-audio.mjs && remotion render src/index.jsx DialogueTest out/dialogue-final.mp4 --codec=h264",
+    "make:dialogue": "node scripts/make-dialogue-video.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.490",
+    "@remotion/tailwind-v4": "4.0.490",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "remotion": "^4.0.490"
+  }
+}
